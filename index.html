@@ -57,10 +57,13 @@
     --shadow-glow: 0 0 40px rgba(16,185,129,0.08);
   }
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
+  html {
+    scroll-behavior: smooth;
+    background: var(--bg);
+  }
   body {
     font-family: var(--font);
-    background: var(--bg);
+    background: transparent;
     color: var(--text-primary);
     line-height: 1.6;
     overflow-x: hidden;
@@ -120,10 +123,11 @@
     display: flex; align-items: center; justify-content: center;
     position: relative; overflow: hidden;
     padding: 80px clamp(1rem, 5vw, 4rem) 60px;
-    background: var(--gradient-hero);
+    background: transparent;
   }
   .hero-orbs {
     position: absolute; inset: 0; pointer-events: none; overflow: hidden;
+    display: none;
   }
   .orb {
     position: absolute; border-radius: 50%;
@@ -265,6 +269,72 @@
   .reveal-delay-2 { transition-delay: 0.2s; }
   .reveal-delay-3 { transition-delay: 0.3s; }
   .reveal-delay-4 { transition-delay: 0.4s; }
+
+  /* ─── ROADMAP ─── */
+  .roadmap-section {
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+  }
+  .roadmap-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 40px;
+  }
+  @media (max-width: 768px) { .roadmap-grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 480px) { .roadmap-grid { grid-template-columns: 1fr; } }
+  .roadmap-phase { display: flex; flex-direction: column; gap: 10px; }
+  .roadmap-phase-header {
+    display: flex; align-items: center; gap: 10px;
+  }
+  .roadmap-phase-num {
+    width: 28px; height: 28px; border-radius: 50%;
+    background: var(--gradient-accent);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.75rem; font-weight: 800; color: #fff;
+    flex-shrink: 0;
+  }
+  .roadmap-phase-title {
+    font-size: 0.85rem; font-weight: 700; color: var(--text-primary);
+  }
+  .roadmap-cli {
+    flex: 1;
+  }
+  .roadmap-cli .cli-prompt {
+    padding: 6px 14px;
+  }
+  .roadmap-cli .cli-output {
+    padding: 6px 14px;
+  }
+  .roadmap-cli .cli-command { font-size: 0.8rem; }
+  .roadmap-cli .cli-args { font-size: 0.75rem; }
+  .roadmap-benefit {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    line-height: 1.5;
+    padding: 0 2px;
+  }
+  .roadmap-advantages {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  @media (max-width: 768px) { .roadmap-advantages { grid-template-columns: 1fr; } }
+  .roadmap-adv-item {
+    display: flex; gap: 12px; align-items: flex-start;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px;
+  }
+  .roadmap-adv-icon { font-size: 1.3rem; flex-shrink: 0; margin-top: 2px; }
+  .roadmap-adv-item strong {
+    display: block; font-size: 0.88rem; font-weight: 700;
+    color: var(--text-primary); margin-bottom: 4px;
+  }
+  .roadmap-adv-item p {
+    font-size: 0.78rem; color: var(--text-secondary); line-height: 1.6; margin: 0;
+  }
 
   /* ─── WHAT THIS IS ─── */
   .what-section { background: var(--bg); }
@@ -736,11 +806,11 @@
     width: 100%;
     height: 100%;
     z-index: 0;
-    opacity: 0.3;
     pointer-events: none;
+    opacity: 0.4;
   }
   [data-theme="light"] #bg-canvas {
-    opacity: 0.15;
+    opacity: 0.2;
   }
 
   /* ─── CONTENT LAYER ─── */
@@ -815,6 +885,136 @@
       <div class="hero-stat">
         <div class="hero-stat-num">50+</div>
         <div class="hero-stat-label" data-i18n="stat_services">Services compared</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── RECOMMENDED START ORDER ─── -->
+<section class="roadmap-section" id="roadmap" aria-labelledby="roadmap-title">
+  <div class="section-inner">
+    <p class="section-label reveal" data-i18n="roadmap_label">Recommended Start</p>
+    <h2 class="section-title reveal reveal-delay-1" id="roadmap-title" data-i18n="roadmap_title">처음 시작한다면, 이 순서를 따라가세요</h2>
+    <p class="section-desc reveal reveal-delay-2" data-i18n="roadmap_desc">21개의 스킬을 올바른 순서로 실행하면 의존성 충돌 없이 완성도 높은 SaaS를 구축할 수 있습니다.</p>
+
+    <div class="roadmap-grid reveal reveal-delay-3">
+      <!-- Phase 0 -->
+      <div class="roadmap-phase">
+        <div class="roadmap-phase-header">
+          <span class="roadmap-phase-num">0</span>
+          <span class="roadmap-phase-title" data-i18n="roadmap_phase0">준비</span>
+        </div>
+        <div class="cli-frame roadmap-cli">
+          <div class="cli-separator"></div>
+          <div class="cli-prompt">
+            <span class="cli-prompt-char">❯</span>
+            <span class="cli-command">/saas-initialize</span>
+          </div>
+          <div class="cli-separator"></div>
+          <div class="cli-output">
+            <div class="cli-output-success">✓ BaaS, 결제, Rate Limiting 선택</div>
+            <div class="cli-output-muted">→ CLAUDE.md + .env.local 자동 생성</div>
+          </div>
+        </div>
+        <p class="roadmap-benefit" data-i18n="roadmap_benefit0">모든 스킬이 참조하는 기준점을 먼저 설정합니다</p>
+      </div>
+
+      <!-- Phase 1 -->
+      <div class="roadmap-phase">
+        <div class="roadmap-phase-header">
+          <span class="roadmap-phase-num">1</span>
+          <span class="roadmap-phase-title" data-i18n="roadmap_phase1">핵심 인프라</span>
+        </div>
+        <div class="cli-frame roadmap-cli">
+          <div class="cli-separator"></div>
+          <div class="cli-prompt">
+            <span class="cli-prompt-char">❯</span>
+            <span class="cli-command">/saas-infra</span>
+          </div>
+          <div class="cli-separator"></div>
+          <div class="cli-prompt">
+            <span class="cli-prompt-char">❯</span>
+            <span class="cli-command">/saas-billing</span>
+          </div>
+          <div class="cli-separator"></div>
+        </div>
+        <p class="roadmap-benefit" data-i18n="roadmap_benefit1">DB, 인증, 결제 — 나머지 모든 기능의 기반</p>
+      </div>
+
+      <!-- Phase 2 -->
+      <div class="roadmap-phase">
+        <div class="roadmap-phase-header">
+          <span class="roadmap-phase-num">2</span>
+          <span class="roadmap-phase-title" data-i18n="roadmap_phase2">핵심 기능</span>
+        </div>
+        <div class="cli-frame roadmap-cli">
+          <div class="cli-separator"></div>
+          <div class="cli-prompt">
+            <span class="cli-prompt-char">❯</span>
+            <span class="cli-command">/saas-email</span>
+          </div>
+          <div class="cli-separator"></div>
+          <div class="cli-prompt">
+            <span class="cli-prompt-char">❯</span>
+            <span class="cli-command">/saas-team</span>
+          </div>
+          <div class="cli-separator"></div>
+          <div class="cli-prompt">
+            <span class="cli-prompt-char">❯</span>
+            <span class="cli-command">/saas-admin</span>
+          </div>
+          <div class="cli-separator"></div>
+        </div>
+        <p class="roadmap-benefit" data-i18n="roadmap_benefit2">이메일, 팀/RBAC, 관리자 패널로 제품 완성</p>
+      </div>
+
+      <!-- Phase 3 -->
+      <div class="roadmap-phase">
+        <div class="roadmap-phase-header">
+          <span class="roadmap-phase-num">3</span>
+          <span class="roadmap-phase-title" data-i18n="roadmap_phase3">확장 & 운영</span>
+        </div>
+        <div class="cli-frame roadmap-cli">
+          <div class="cli-separator"></div>
+          <div class="cli-prompt">
+            <span class="cli-prompt-char">❯</span>
+            <span class="cli-command">/saas-analytics</span>
+            <span class="cli-args"> /saas-monitoring</span>
+          </div>
+          <div class="cli-separator"></div>
+          <div class="cli-prompt">
+            <span class="cli-prompt-char">❯</span>
+            <span class="cli-command">/saas-testing</span>
+            <span class="cli-args"> /saas-security</span>
+            <span class="cli-args"> /saas-ci-cd</span>
+          </div>
+          <div class="cli-separator"></div>
+        </div>
+        <p class="roadmap-benefit" data-i18n="roadmap_benefit3">분석, 모니터링, 테스트, 보안, 배포 자동화</p>
+      </div>
+    </div>
+
+    <div class="roadmap-advantages reveal reveal-delay-4">
+      <div class="roadmap-adv-item">
+        <span class="roadmap-adv-icon">⚡</span>
+        <div>
+          <strong data-i18n="roadmap_adv1_title">의존성 충돌 제로</strong>
+          <p data-i18n="roadmap_adv1_desc">순서를 지키면 middleware.ts, schema.prisma 등 공유 파일의 충돌이 발생하지 않습니다.</p>
+        </div>
+      </div>
+      <div class="roadmap-adv-item">
+        <span class="roadmap-adv-icon">🔄</span>
+        <div>
+          <strong data-i18n="roadmap_adv2_title">점진적 검증</strong>
+          <p data-i18n="roadmap_adv2_desc">각 스킬 적용 후 즉시 검증. 문제를 조기에 발견하고 롤백할 수 있습니다.</p>
+        </div>
+      </div>
+      <div class="roadmap-adv-item">
+        <span class="roadmap-adv-icon">🎯</span>
+        <div>
+          <strong data-i18n="roadmap_adv3_title">SaaS 타입별 최적화</strong>
+          <p data-i18n="roadmap_adv3_desc">/saas-init으로 B2B, B2C, DevTool 등 타입에 맞는 맞춤 순서를 추천받을 수 있습니다.</p>
+        </div>
       </div>
     </div>
   </div>
@@ -1354,6 +1554,23 @@ const i18n = {
     stat_docs: 'Docs per skill',
     stat_types: 'SaaS types',
     stat_services: 'Services compared',
+    roadmap_label: 'Recommended Start',
+    roadmap_title: '처음 시작한다면, 이 순서를 따라가세요',
+    roadmap_desc: '21개의 스킬을 올바른 순서로 실행하면 의존성 충돌 없이 완성도 높은 SaaS를 구축할 수 있습니다.',
+    roadmap_phase0: '준비',
+    roadmap_phase1: '핵심 인프라',
+    roadmap_phase2: '핵심 기능',
+    roadmap_phase3: '확장 & 운영',
+    roadmap_benefit0: '모든 스킬이 참조하는 기준점을 먼저 설정합니다',
+    roadmap_benefit1: 'DB, 인증, 결제 — 나머지 모든 기능의 기반',
+    roadmap_benefit2: '이메일, 팀/RBAC, 관리자 패널로 제품 완성',
+    roadmap_benefit3: '분석, 모니터링, 테스트, 보안, 배포 자동화',
+    roadmap_adv1_title: '의존성 충돌 제로',
+    roadmap_adv1_desc: '순서를 지키면 middleware.ts, schema.prisma 등 공유 파일의 충돌이 발생하지 않습니다.',
+    roadmap_adv2_title: '점진적 검증',
+    roadmap_adv2_desc: '각 스킬 적용 후 즉시 검증. 문제를 조기에 발견하고 롤백할 수 있습니다.',
+    roadmap_adv3_title: 'SaaS 타입별 최적화',
+    roadmap_adv3_desc: '/saas-init으로 B2B, B2C, DevTool 등 타입에 맞는 맞춤 순서를 추천받을 수 있습니다.',
     what_label: 'What This Is',
     what_title: '기존 보일러플레이트와 무엇이 다른가',
     what_desc: '전통적인 보일러플레이트는 스타터 코드 폴더를 줍니다. 이 프로젝트는 그 대신 구조화된 워크플로우를 제공합니다.',
@@ -1438,6 +1655,23 @@ const i18n = {
     stat_docs: 'Docs per skill',
     stat_types: 'SaaS types',
     stat_services: 'Services compared',
+    roadmap_label: 'Recommended Start',
+    roadmap_title: 'Follow this order to get started',
+    roadmap_desc: 'Run the 21 skills in the right order to build a production-ready SaaS without dependency conflicts.',
+    roadmap_phase0: 'Prepare',
+    roadmap_phase1: 'Core Infra',
+    roadmap_phase2: 'Core Features',
+    roadmap_phase3: 'Scale & Ops',
+    roadmap_benefit0: 'Set the baseline that all other skills reference',
+    roadmap_benefit1: 'DB, auth, payments — the foundation for everything else',
+    roadmap_benefit2: 'Email, teams/RBAC, admin panel to complete the product',
+    roadmap_benefit3: 'Analytics, monitoring, testing, security, deployment automation',
+    roadmap_adv1_title: 'Zero Dependency Conflicts',
+    roadmap_adv1_desc: 'Following the order prevents conflicts in shared files like middleware.ts and schema.prisma.',
+    roadmap_adv2_title: 'Incremental Verification',
+    roadmap_adv2_desc: 'Verify immediately after each skill. Catch issues early and roll back if needed.',
+    roadmap_adv3_title: 'Optimized per SaaS Type',
+    roadmap_adv3_desc: 'Run /saas-init to get a tailored order for B2B, B2C, DevTool, and more.',
     what_label: 'What This Is',
     what_title: 'How is this different from a boilerplate?',
     what_desc: 'Traditional boilerplates give you a folder of starter code. This project gives you structured workflows instead.',
@@ -1708,93 +1942,195 @@ document.addEventListener('DOMContentLoaded', () => {
 <!-- ─── THREE.JS CDN ─── -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
-// ─── THREE.JS WIREFRAME BACKGROUND ───────────────────────────────────────────
+// ─── GREEN ECLIPSE WebGL BACKGROUND ─────────────────────────────────────────
 (function() {
   var canvas = document.getElementById('bg-canvas');
   if (!canvas || typeof THREE === 'undefined') return;
 
   // Scene
   var scene = new THREE.Scene();
-  var camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
-  camera.position.z = 30;
+  var camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
 
   // Renderer
   var renderer = new THREE.WebGLRenderer({
     canvas: canvas,
-    alpha: true,
-    antialias: true
+    alpha: false,
+    antialias: false
   });
+  var dpr = Math.min(window.devicePixelRatio, 2);
   renderer.setSize(window.innerWidth, window.innerHeight);
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.setPixelRatio(dpr);
 
-  // Dark vs light theme wireframe color
-  function getWireframeColor() {
-    var isDark = document.documentElement.getAttribute('data-theme') !== 'light';
-    return isDark ? 0x10b981 : 0x059669;
-  }
+  // Full-screen quad
+  var geo = new THREE.PlaneGeometry(2, 2);
 
-  // Materials — one per mesh so we can update opacity independently
-  var materials = [
-    new THREE.MeshBasicMaterial({ color: getWireframeColor(), wireframe: true, transparent: true, opacity: 0.15 }),
-    new THREE.MeshBasicMaterial({ color: getWireframeColor(), wireframe: true, transparent: true, opacity: 0.12 }),
-    new THREE.MeshBasicMaterial({ color: getWireframeColor(), wireframe: true, transparent: true, opacity: 0.10 }),
-  ];
+  // Eclipse shader
+  var eclipseShader = {
+    uniforms: {
+      uTime: { value: 0.0 },
+      uResolution: { value: new THREE.Vector2(window.innerWidth * dpr, window.innerHeight * dpr) },
+      uMouse: { value: new THREE.Vector2(0.5, 0.5) },
+      uDark: { value: 1.0 }
+    },
+    vertexShader: [
+      'varying vec2 vUv;',
+      'void main() {',
+      '  vUv = uv;',
+      '  gl_Position = vec4(position, 1.0);',
+      '}'
+    ].join('\n'),
+    fragmentShader: [
+      'precision highp float;',
+      'uniform float uTime;',
+      'uniform vec2 uResolution;',
+      'uniform vec2 uMouse;',
+      'uniform float uDark;',
+      'varying vec2 vUv;',
+      '',
+      '// Simplex-like noise for corona turbulence',
+      'float hash(vec2 p) {',
+      '  return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453);',
+      '}',
+      'float noise(vec2 p) {',
+      '  vec2 i = floor(p);',
+      '  vec2 f = fract(p);',
+      '  f = f * f * (3.0 - 2.0 * f);',
+      '  float a = hash(i);',
+      '  float b = hash(i + vec2(1.0, 0.0));',
+      '  float c = hash(i + vec2(0.0, 1.0));',
+      '  float d = hash(i + vec2(1.0, 1.0));',
+      '  return mix(mix(a, b, f.x), mix(c, d, f.x), f.y);',
+      '}',
+      'float fbm(vec2 p) {',
+      '  float v = 0.0;',
+      '  float a = 0.5;',
+      '  for (int i = 0; i < 5; i++) {',
+      '    v += a * noise(p);',
+      '    p *= 2.0;',
+      '    a *= 0.5;',
+      '  }',
+      '  return v;',
+      '}',
+      '',
+      'void main() {',
+      '  vec2 uv = (gl_FragCoord.xy - 0.5 * uResolution) / min(uResolution.x, uResolution.y);',
+      '',
+      '  // Eclipse center — dead center of viewport',
+      '  vec2 center = vec2(0.0, 0.0) + (uMouse - 0.5) * 0.02;',
+      '  float dist = length(uv - center);',
+      '',
+      '  // Background color',
+      '  vec3 bgDark = vec3(0.02, 0.04, 0.03);',
+      '  vec3 bgLight = vec3(0.95, 0.97, 0.96);',
+      '  vec3 bg = mix(bgLight, bgDark, uDark);',
+      '',
+      '  // Outer space glow (very subtle radial gradient)',
+      '  float spaceGlow = exp(-dist * 1.8);',
+      '  vec3 spaceColor = mix(vec3(0.0, 0.02, 0.01), vec3(0.01, 0.06, 0.04), uDark);',
+      '  bg += spaceColor * spaceGlow * 0.3;',
+      '',
+      '  // ── Corona (the green glow ring) ──',
+      '  float angle = atan(uv.y - center.y, uv.x - center.x);',
+      '  float moonRadius = 0.18;',
+      '  float sunRadius = 0.20;',
+      '',
+      '  // Animated turbulence on corona edge',
+      '  float turb = fbm(vec2(angle * 3.0, uTime * 0.3)) * 0.06;',
+      '  float turb2 = fbm(vec2(angle * 5.0 + 100.0, uTime * 0.2 + 50.0)) * 0.03;',
+      '',
+      '  // Corona ring intensity',
+      '  float coronaEdge = sunRadius + turb + turb2;',
+      '  float coronaWidth = 0.08 + turb * 0.5;',
+      '  float corona = smoothstep(coronaEdge + coronaWidth, coronaEdge, dist);',
+      '  corona *= smoothstep(moonRadius - 0.01, moonRadius + 0.02, dist);',
+      '',
+      '  // Corona color — white with soft warm edge',
+      '  vec3 coronaInner = vec3(1.0, 1.0, 1.0);      // pure white',
+      '  vec3 coronaOuter = vec3(0.7, 0.75, 0.8);     // soft cool gray',
+      '  vec3 coronaHot = vec3(1.0, 1.0, 1.0);        // bright white',
+      '  float edgeProximity = 1.0 - smoothstep(0.0, coronaWidth * 0.6, abs(dist - coronaEdge));',
+      '  vec3 coronaColor = mix(coronaOuter, coronaInner, edgeProximity);',
+      '  coronaColor = mix(coronaColor, coronaHot, edgeProximity * edgeProximity * 0.6);',
+      '',
+      '  // Outer halo (softer, wider glow)',
+      '  float halo = exp(-pow((dist - sunRadius) * 3.5, 2.0)) * 0.5;',
+      '  halo += exp(-pow((dist - sunRadius) * 1.8, 2.0)) * 0.2;',
+      '  vec3 haloColor = vec3(0.85, 0.88, 0.92) * halo;',
+      '',
+      '  // Streamer rays (asymmetric light beams)',
+      '  float rays = 0.0;',
+      '  for (int i = 0; i < 6; i++) {',
+      '    float fi = float(i);',
+      '    float rayAngle = fi * 1.047 + uTime * 0.05 + sin(uTime * 0.1 + fi) * 0.3;',
+      '    float rayStr = pow(max(cos((angle - rayAngle) * 2.5), 0.0), 8.0);',
+      '    rayStr *= exp(-dist * 2.5) * 0.15;',
+      '    rays += rayStr;',
+      '  }',
+      '  vec3 rayColor = vec3(0.9, 0.92, 0.95) * rays;',
+      '',
+      '  // ── Moon disk (black circle) ──',
+      '  float moon = 1.0 - smoothstep(moonRadius - 0.003, moonRadius, dist);',
+      '  vec3 moonColor = mix(vec3(0.92, 0.94, 0.93), vec3(0.01, 0.02, 0.015), uDark);',
+      '',
+      '  // ── Compose ──',
+      '  vec3 color = bg;',
+      '  color += haloColor * uDark;',
+      '  color += rayColor * uDark;',
+      '  color += coronaColor * corona * (0.7 + 0.3 * uDark);',
+      '  color = mix(color, moonColor, moon);',
+      '',
+      '  // Light theme: reduce intensity',
+      '  color = mix(color, mix(bgLight, color, 0.35), 1.0 - uDark);',
+      '',
+      '  // Vignette',
+      '  float vig = 1.0 - dot(uv * 0.7, uv * 0.7);',
+      '  color *= mix(0.85, 1.0, vig);',
+      '',
+      '  gl_FragColor = vec4(color, 1.0);',
+      '}'
+    ].join('\n')
+  };
 
-  // Geometries
-  var geometries = [
-    new THREE.IcosahedronGeometry(8, 1),
-    new THREE.OctahedronGeometry(5, 1),
-    new THREE.TorusGeometry(6, 2, 8, 16),
-  ];
-
-  // Meshes
-  var meshes = geometries.map(function(geo, i) {
-    var mesh = new THREE.Mesh(geo, materials[i]);
-    mesh.position.set(
-      (i - 1) * 20,
-      (i - 1) * 5,
-      -10 + i * 5
-    );
-    scene.add(mesh);
-    return mesh;
+  var mat = new THREE.ShaderMaterial({
+    uniforms: eclipseShader.uniforms,
+    vertexShader: eclipseShader.vertexShader,
+    fragmentShader: eclipseShader.fragmentShader,
+    depthTest: false,
+    depthWrite: false
   });
 
-  // Mouse interaction (subtle)
-  var mouseX = 0, mouseY = 0;
+  var quad = new THREE.Mesh(geo, mat);
+  scene.add(quad);
+
+  // Mouse tracking
   document.addEventListener('mousemove', function(e) {
-    mouseX = (e.clientX / window.innerWidth - 0.5) * 2;
-    mouseY = (e.clientY / window.innerHeight - 0.5) * 2;
+    mat.uniforms.uMouse.value.set(
+      e.clientX / window.innerWidth,
+      1.0 - e.clientY / window.innerHeight
+    );
   });
 
   // Animation loop
+  var startTime = Date.now();
   function animate() {
     requestAnimationFrame(animate);
-    var t = Date.now();
-    meshes.forEach(function(mesh, i) {
-      mesh.rotation.x += 0.001 * (i + 1);
-      mesh.rotation.y += 0.002 * (i + 1);
-      mesh.position.y += Math.sin(t * 0.0005 + i) * 0.01;
-    });
-    camera.position.x += (mouseX * 2 - camera.position.x) * 0.02;
-    camera.position.y += (-mouseY * 2 - camera.position.y) * 0.02;
-    camera.lookAt(scene.position);
+    mat.uniforms.uTime.value = (Date.now() - startTime) * 0.001;
     renderer.render(scene, camera);
   }
   animate();
 
-  // Resize handler
+  // Resize
   window.addEventListener('resize', function() {
-    camera.aspect = window.innerWidth / window.innerHeight;
-    camera.updateProjectionMatrix();
     renderer.setSize(window.innerWidth, window.innerHeight);
+    mat.uniforms.uResolution.value.set(window.innerWidth * dpr, window.innerHeight * dpr);
   });
 
-  // Theme change: update wireframe color when theme toggles
+  // Theme toggle: update dark/light uniform
   var origToggleTheme = window.toggleTheme;
   window.toggleTheme = function() {
     origToggleTheme();
-    var color = getWireframeColor();
-    materials.forEach(function(mat) { mat.color.setHex(color); });
+    var isDark = document.documentElement.getAttribute('data-theme') !== 'light';
+    mat.uniforms.uDark.value = isDark ? 1.0 : 0.0;
   };
 })();
 </script>
